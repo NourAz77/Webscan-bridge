@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebScan Bridge</title>
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>WebScan Bridge</h1>
+      <p>Scan from a local TWAIN or WIA scanner right in the browser.</p>
+    </div>
+    <span id="status" class="status">Connecting…</span>
+  </header>
+
+  <section id="offline" class="card offline-help" hidden>
+    <h2>The bridge isn't reachable</h2>
+    <p>Start <code>WebScanBridge.exe</code> (it lives in the system tray) and try again. If it's already running,
+      make sure this page's address is listed in <code>Bridge:AllowedOrigins</code>.</p>
+    <button id="retry">Try again</button>
+  </section>
+
+  <section id="controls" class="card" hidden>
+    <h2>Scanner</h2>
+    <div class="row">
+      <select id="scanner" aria-label="Scanner"></select>
+      <button id="refresh" title="Look for scanners again">Refresh</button>
+    </div>
+
+    <div class="grid">
+      <label>Resolution
+        <select id="dpi">
+          <option value="100">100 dpi</option>
+          <option value="150">150 dpi</option>
+          <option value="200" selected>200 dpi</option>
+          <option value="300">300 dpi</option>
+          <option value="600">600 dpi</option>
+        </select>
+      </label>
+      <label>Color
+        <select id="colorMode">
+          <option value="color">Color</option>
+          <option value="gray">Grayscale</option>
+          <option value="blackWhite">Black &amp; white</option>
+        </select>
+      </label>
+      <label>Paper source
+        <select id="source">
+          <option value="auto">Scanner default</option>
+          <option value="flatbed">Flatbed</option>
+          <option value="feeder">Document feeder</option>
+          <option value="duplex">Feeder, both sides</option>
+        </select>
+      </label>
+      <label>Image format
+        <select id="format">
+          <option value="jpeg">JPEG</option>
+          <option value="png">PNG</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="grid">
+      <label class="check"><input type="checkbox" id="pdf" checked> Also make a PDF</label>
+      <label class="check"><input type="checkbox" id="showDriverUi"> Show the scanner's own window (TWAIN)</label>
+    </div>
+
+    <div class="actions">
+      <button id="scan" class="primary">Scan</button>
+      <button id="cancel" disabled>Cancel</button>
+    </div>
+    <div id="message" class="message" role="status"></div>
+  </section>
+
+  <section id="results" class="card" hidden>
+    <div class="results-head">
+      <h2 id="summary">No pages yet</h2>
+      <div class="row">
+        <a id="downloadPdf" class="button" download="scan.pdf" hidden>Download PDF</a>
+        <button id="downloadAll" disabled>Download images</button>
+        <button id="clear" disabled>Clear</button>
+      </div>
+    </div>
+    <div id="pages" class="pages"></div>
+  </section>
+</main>
+
+<script src="webscan.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>
